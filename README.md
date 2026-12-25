@@ -6,6 +6,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Looker Studio](https://img.shields.io/badge/Looker_Studio-4285F4?style=flat-square&logo=looker&logoColor=white)](https://lookerstudio.google.com/)
 [![Python 3](https://img.shields.io/badge/Python_3-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![CI](https://github.com/fell369srv-source/gcp-saude-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/fell369srv-source/gcp-saude-demo/actions/workflows/ci.yml)
 
 **Pipeline real** que transforma relatórios clínicos **não estruturados** em **dados estruturados, rastreáveis e com score de confiança** — usando **Gemini/Vertex AI**, **PostgreSQL/Cloud SQL** e **dashboards de KPIs** (preview Looker Studio).
 
@@ -34,17 +35,19 @@ flowchart LR
 | Métrica | Valor |
 |---|---|
 | Relatórios processados | **4** relatórios sintéticos |
-| Condições clínicas extraídas | **15** (com citação da fonte + confiança) |
-| Confiança média do modelo | **0,90** |
+| Condições clínicas extraídas | **16** (com citação da fonte + confiança) |
+| Confiança média do modelo | **0,91** |
+| Latência média por chamada | **~32 s** (modo assinatura, CLI Antigravity) |
+| Idempotência | 2ª passada **sem duplicar** (4 pacientes / 4 atendimentos / 16 extrações) |
 | Modelo | `gemini-2.5-flash` |
-| Validação de schema | JSON estrito, saída estruturada |
+| Validação de schema | **pydantic** (campos obrigatórios, gravidade ∈ {leve,moderada,grave}, confiança ∈ [0,1]) |
 
 📄 Log real: [`log/execucao-local-2026-12-24.txt`](log/execucao-local-2026-12-24.txt) · 🖥️ Preview interativo: [`looker/kpis-preview.html`](looker/kpis-preview.html)
 
 ## Estado no Google Cloud (25/12/2026)
 
 - **Projeto:** `gcp-saude-demo-fell`
-- **BigQuery** (dataset `saude_demo`, sandbox grátis): `pacientes` (4), `atendimentos` (4), `extracoes_clinicas` (15) — dados reais do pipeline, consultáveis:
+- **BigQuery** (dataset `saude_demo`, sandbox grátis): `pacientes` (4), `atendimentos` (4), `extracoes_clinicas` (16) — dados reais do pipeline, consultáveis:
   ```sql
   SELECT condicao, COUNT(*) n, ROUND(AVG(confianca),2) conf
   FROM `gcp-saude-demo-fell.saude_demo.extracoes_clinicas`
@@ -65,7 +68,10 @@ python pipeline/extrair.py dados/relatorios-sinteticos/
 python pipeline/relatorio_kpis.py
 ```
 
-**Modo Vertex AI nativo:** defina `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` (endpoint `aiplatform.googleapis.com`, mesmo contrato). Com `USE_AGY=1` o pipeline usa o CLI Antigravity (assinatura Google AI Pro) com o mesmo modelo Gemini.
+**Backends (o primeiro configurado vale):**
+- `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` → **Vertex AI** de verdade: `genai.Client(vertexai=True, project=..., location=...)` (endpoint `aiplatform.googleapis.com`)
+- `GEMINI_API_KEY` → Gemini API (google-genai SDK)
+- `USE_AGY=1` → CLI Antigravity (assinatura Google AI Pro), mesmo modelo Gemini
 
 ## Estrutura do repositório
 
@@ -82,9 +88,25 @@ docs/                 # imagem do dashboard
 log/                  # evidência de execução real
 ```
 
+## Qualidade e engenharia
+
+- **Validação de esquema** com pydantic (`Extracao`/`Condicao`) — gravidade, confiança ∈ [0,1], campos obrigatórios
+- **Retry com backoff** (3 tentativas) e **quarentena** do JSON inválido em `log/quarantine/`
+- **Idempotência** por chave natural (`atendimentos.arquivo UNIQUE`) — reprocessar substitui, nunca duplica
+- **Latência e custo** registrados por extração (custo estimado via `usage_metadata` quando disponível)
+- **11 testes unitários** (pydantic + parsing) e **ruff**; **CI no GitHub Actions** (`.github/workflows/ci.yml`)
+- **Terraform validado** (`terraform validate` limpo)
+
+```bash
+pytest -q        # 11 passed
+ruff check .     # All checks passed
+```
+
 ## Stack
 
-`Google Cloud Platform` · `BigQuery` · `Vertex AI / Gemini` · `Cloud SQL / PostgreSQL` · `Looker Studio` · `Google Calendar API` · `Python` · `psycopg2` · `Terraform`
+`Google Cloud Platform` · `BigQuery` · `Vertex AI / Gemini` · `Cloud SQL / PostgreSQL` · `Looker Studio` · `Google Calendar API` · `Python` · `psycopg2` · `pydantic` · `Terraform`
+
+Licença: [MIT](LICENSE)
 
 ---
 
