@@ -17,6 +17,8 @@
 
 🖥️ **Preview interativo online:** https://fell369srv-source.github.io/gcp-saude-demo/
 
+📊 **Relatório Looker Studio (público):** https://lookerstudio.google.com/reporting/89258f14-00f9-4160-8e99-2184977cafad/page/TlJ0C
+
 ---
 
 ## Arquitetura
@@ -61,7 +63,9 @@ flowchart LR
   GROUP BY condicao ORDER BY n DESC;
   ```
 - **Cloud SQL:** pronto no Terraform (`infra/terraform/main.tf`); requer billing aberto. Localmente roda em PostgreSQL (mesma engine).
-- **Looker Studio:** conectar ao BigQuery `saude_demo` — passo a passo em [`looker/INSTRUCOES-LOOKER.md`](looker/INSTRUCOES-LOOKER.md).
+- **Looker Studio:** relatório público ao vivo em [Looker Studio](https://lookerstudio.google.com/reporting/89258f14-00f9-4160-8e99-2184977cafad/page/TlJ0C) (gráfico `condicao` × Record Count sobre `extracoes_clinicas`). Passo a passo em [`looker/INSTRUCOES-LOOKER.md`](looker/INSTRUCOES-LOOKER.md).
+
+![Looker Studio report](docs/looker-report.png)
 
 ## Quick start
 
