@@ -43,3 +43,9 @@ python pipeline/relatorio_kpis.py   # imprime os KPIs que alimentam o Looker
 1. `infra/terraform/main.tf` cria: instância Cloud SQL (Postgres), dataset BigQuery e Service Account com roles mínimas (roles/cloudsql.client, roles/bigquery.dataViewer, roles/logging.writer).
 2. No pipeline, defina `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` para usar o endpoint **Vertex AI** (mesma chamada, endpoint `aiplatform.googleapis.com`).
 3. `looker/INSTRUCOES-LOOKER.md` conecta o Looker Studio ao Cloud SQL/BigQuery e monta os 3 dashboards.
+
+## ☁️ Estado GCP (25/12/2026)
+- **Projeto:** `gcp-saude-demo-fell` (conta fell369srv@gmail.com)
+- **BigQuery (dataset `saude_demo`, sandbox grátis):** tabelas `pacientes` (4), `atendimentos` (4), `extracoes_clinicas` (15) carregadas do pipeline real — consultáveis via `bq query --use_legacy_sql=false "SELECT ... FROM \`gcp-saude-demo-fell.saude_demo.extracoes_clinicas\`"`
+- **Cloud SQL:** pendente — a conta de faturamento está fechada (`open: false`); a instância está pronta no Terraform e o pipeline roda sem mudança no Postgres local (mesma engine).
+- **Looker Studio:** conectar ao BigQuery → `saude_demo` → montar os 3 painéis (passo a passo em `looker/INSTRUCOES-LOOKER.md`).
