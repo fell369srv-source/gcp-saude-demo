@@ -1,0 +1,23 @@
+== OPERACIONAIS ==
+atendimentos 2026-12-01: 2
+atendimentos 2026-12-02: 2
+
+== CLÍNICOS ==
+Oligúria (diurese diminuída): 1 extrações (confiança média 0.80)
+Febre: 1 extrações (confiança média 0.85)
+Tontura ao levantar-se: 1 extrações (confiança média 0.90)
+Hipertensão arterial sistêmica: 1 extrações (confiança média 0.85)
+Hipoxemia (saturação de oxigênio reduzida): 1 extrações (confiança média 0.85)
+Aumento da frequência de quedas: 1 extrações (confiança média 0.90)
+Disfagia a sólidos: 1 extrações (confiança média 0.98)
+Baixa adesão ao tratamento medicamentoso: 1 extrações (confiança média 0.85)
+Edema em membros inferiores: 1 extrações (confiança média 0.95)
+Dor articular em joelhos: 1 extrações (confiança média 0.95)
+Infecção de ferida operatória em abdome: 1 extrações (confiança média 0.95)
+Dor: 1 extrações (confiança média 0.95)
+Hipertensão arterial: 1 extrações (confiança média 0.90)
+Úlcera por pressão (escara) sacral grau 2: 1 extrações (confiança média 0.95)
+Paciente acamado (mobilidade reduzida): 1 extrações (confiança média 0.85)
+
+== TÉCNICOS ==
+gemini-2.5-flash: 15 extrações, confiança média 0.90
