@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>gcp-saude-demo — KPIs</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:28px}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;font-size:12px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px}
+.kpi{border-top:4px solid #3b82f6} .kpi .v{font-size:30px;font-weight:700} .kpi .l{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+h2{font-size:14px;color:#7dd3fc;margin:26px 0 10px;text-transform:uppercase;letter-spacing:.8px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0}
+.bar .n{width:340px;font-size:13px} .bar .t{flex:1;background:#334155;border-radius:6px;height:16px}
+.bar .f{background:#3b82f6;height:100%;border-radius:6px} .bar .c{width:70px;text-align:right;color:#94a3b8;font-size:12px}
+.foot{margin-top:30px;color:#64748b;font-size:11px}
+</style></head><body>
+<h1>Laboratório de Arquitetura de Dados em Google Cloud — Saúde</h1>
+<div class="sub">Pipeline REAL (14 relatórios sintéticos) · Gemini (gemini-2.5-flash) → PostgreSQL/Cloud SQL → KPIs (preview Looker Studio) · dados 100% sintéticos · idempotente · validado (pydantic) · export FHIR R4</div>
+<div class="grid">
+<div class="card kpi"><div class="v">59</div><div class="l">Extrações clínicas</div></div>
+<div class="card kpi"><div class="v">14</div><div class="l">Atendimentos / pacientes</div></div>
+<div class="card kpi"><div class="v">0.93</div><div class="l">Confiança média</div></div>
+<div class="card kpi"><div class="v">30.1s</div><div class="l">Latência média / chamada</div></div>
+</div>
+<h2>Operacional — atendimentos por dia</h2>
+<div class="card"><div class="bar"><div class="n">2026-12-01</div><div class="t"><div class="f" style="width:100%"></div></div><div class="c">2</div></div><div class="bar"><div class="n">2026-12-02</div><div class="t"><div class="f" style="width:100%"></div></div><div class="c">2</div></div><div class="bar"><div class="n">2026-12-03</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-04</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-05</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-06</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-07</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-08</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-09</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-10</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-11</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div><div class="bar"><div class="n">2026-12-12</div><div class="t"><div class="f" style="width:50%"></div></div><div class="c">1</div></div></div>
+<h2>Clínico — top condições (n · confiança)</h2>
+<div class="card"><div class="bar"><div class="n">Diabetes mellitus tipo 2</div><div class="t"><div class="f" style="width:98%"></div></div><div class="c">4 · 0.98</div></div><div class="bar"><div class="n">Úlcera por pressão sacral grau 2</div><div class="t"><div class="f" style="width:97%"></div></div><div class="c">4 · 0.97</div></div><div class="bar"><div class="n">Dor articular em joelhos</div><div class="t"><div class="f" style="width:95%"></div></div><div class="c">4 · 0.95</div></div><div class="bar"><div class="n">Tontura ao levantar-se</div><div class="t"><div class="f" style="width:92%"></div></div><div class="c">4 · 0.92</div></div><div class="bar"><div class="n">Disfagia a sólidos</div><div class="t"><div class="f" style="width:95%"></div></div><div class="c">3 · 0.95</div></div><div class="bar"><div class="n">Edema em membros inferiores</div><div class="t"><div class="f" style="width:95%"></div></div><div class="c">3 · 0.95</div></div><div class="bar"><div class="n">Febre</div><div class="t"><div class="f" style="width:93%"></div></div><div class="c">3 · 0.93</div></div><div class="bar"><div class="n">Hipoxemia</div><div class="t"><div class="f" style="width:93%"></div></div><div class="c">3 · 0.93</div></div><div class="bar"><div class="n">Quedas frequentes</div><div class="t"><div class="f" style="width:92%"></div></div><div class="c">3 · 0.92</div></div><div class="bar"><div class="n">Mobilidade reduzida (paciente acamado)</div><div class="t"><div class="f" style="width:87%"></div></div><div class="c">3 · 0.87</div></div><div class="bar"><div class="n">Oligúria</div><div class="t"><div class="f" style="width:97%"></div></div><div class="c">2 · 0.97</div></div><div class="bar"><div class="n">Tosse produtiva</div><div class="t"><div class="f" style="width:95%"></div></div><div class="c">2 · 0.95</div></div><div class="bar"><div class="n">outras 17 condições</div><div class="t"><div class="f" style="width:100%"></div></div><div class="c">21 · —</div></div></div>
+<h2>Técnico — por modelo</h2>
+<div class="card"><div class="bar"><div class="n">gemini-2.5-flash</div><div class="t"><div class="f" style="width:93%"></div></div><div class="c">59 · 30.1s</div></div></div>
+<div class="foot">Cada extração guarda o trecho-fonte (citação rastreável) e score de confiança. Export FHIR R4 e API REST no repo: github.com/fell369srv-source/gcp-saude-demo</div>
+</body></html>
