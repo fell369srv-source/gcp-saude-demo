@@ -1,3 +1,4 @@
-log/execucao-local-*.txt
 .venv/
 .env
+__pycache__/
+*.pyc

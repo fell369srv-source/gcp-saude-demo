@@ -1,0 +1,8 @@
+[ok] beatriz.txt: 3 condições extraídas
+{"evento": "extracao", "arquivo": "beatriz.txt", "ts": "2026-12-25T00:15:42.672301"}
+[ok] carlos.txt: 4 condições extraídas
+{"evento": "extracao", "arquivo": "carlos.txt", "ts": "2026-12-25T00:16:02.536113"}
+[ok] joana.txt: 5 condições extraídas
+{"evento": "extracao", "arquivo": "joana.txt", "ts": "2026-12-25T00:16:37.285934"}
+[ok] mario.txt: 3 condições extraídas
+{"evento": "extracao", "arquivo": "mario.txt", "ts": "2026-12-25T00:17:06.069883"}
