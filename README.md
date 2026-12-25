@@ -15,6 +15,8 @@
 
 ![KPIs preview](docs/kpis-preview.png)
 
+🖥️ **Preview interativo online:** https://fell369srv-source.github.io/gcp-saude-demo/
+
 ---
 
 ## Arquitetura
