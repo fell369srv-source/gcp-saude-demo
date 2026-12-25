@@ -1,51 +1,96 @@
-# gcp-saude-demo — Laboratório de Arquitetura de Dados em Google Cloud para Saúde
+# gcp-saude-demo — Health Data Architecture Lab on Google Cloud
 
-Projeto **demonstrador** (laboratório pessoal, dados 100% sintéticos) que materializa a arquitetura
-de referência citada no currículo para a vaga de **Arquiteto(a) de Dados Sênior | Google Cloud | IA Generativa**:
+[![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=google-cloud&logoColor=white)](https://cloud.google.com/)
+[![BigQuery](https://img.shields.io/badge/BigQuery-669DF6?style=flat-square&logo=google-bigquery&logoColor=white)](https://cloud.google.com/bigquery)
+[![Vertex AI](https://img.shields.io/badge/Vertex_AI-8E77F0?style=flat-square&logo=google-gemini&logoColor=white)](https://cloud.google.com/vertex-ai)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Looker Studio](https://img.shields.io/badge/Looker_Studio-4285F4?style=flat-square&logo=looker&logoColor=white)](https://lookerstudio.google.com/)
+[![Python 3](https://img.shields.io/badge/Python_3-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 
+**Pipeline real** que transforma relatórios clínicos **não estruturados** em **dados estruturados, rastreáveis e com score de confiança** — usando **Gemini/Vertex AI**, **PostgreSQL/Cloud SQL** e **dashboards de KPIs** (preview Looker Studio).
+
+> Laboratório/portfólio de arquitetura de dados para saúde — **não é sistema em produção**. Dados 100% sintéticos.
+
+![KPIs preview](docs/kpis-preview.png)
+
+---
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    A["Relatórios clínicos<br/>(não estruturados)"] --> B["Vertex AI · Gemini<br/>extração + classificação<br/>JSON validado por schema"]
+    B --> C["PostgreSQL · Cloud SQL<br/>pacientes · atendimentos<br/>extracoes_clinicas"]
+    C --> D["Looker Studio<br/>KPIs: operacional ·<br/>clínico · técnico"]
+    C --> E["Google Calendar<br/>agendamento de visitas"]
+    C --> F["BigQuery<br/>análise em escala"]
+    B -.-> G["Cloud Logging<br/>observabilidade"]
 ```
-Relatórios clínicos não estruturados (TXT/PDF)
-        │
-        ▼
-  [Vertex AI — Gemini]  extração + classificação → JSON estruturado validado
-        │                          (citação de origem + score de confiança)
-        ▼
-  [Cloud SQL — PostgreSQL]  dados estruturados (pacientes, atendimentos, extrações)
-        │
-        ├──▶ [Looker Studio] dashboards de KPIs operacionais, clínicos e técnicos
-        ├──▶ [Google Calendar API] agendamento de visitas a partir do dado extraído
-        └──▶ [BigQuery + Cloud Logging] análise em escala e observabilidade
-```
 
-## O que este laboratório demonstra
-1. Pipeline de processamento de **dados clínicos não estruturados → estruturados** com LLM (Vertex AI / Gemini), com saída JSON validada por schema, rastreio da fonte e score de confiança.
-2. Camada transacional em **Cloud SQL (PostgreSQL)** — o mesmo DDL roda em Postgres local (dev) ou Cloud SQL (GCP).
-3. **Looker Studio**: dashboards de KPIs operacionais (atendimentos/dia, tempo de resposta), clínicos (condições mais extraídas, score médio de confiança) e técnicos (custo/latência por extração, taxa de validação).
-4. **Integração Google Workspace**: criação de eventos no Google Calendar a partir dos atendimentos extraídos.
-5. **Observabilidade**: logs estruturados por execução (equivalente prático do Cloud Logging).
+**Cada extração guarda o trecho-fonte (citação rastreável), o modelo usado e o score de confiança** — princípio *citation-first* para dado clínico.
 
-## Status
-Laboratório/Portfólio — **não é sistema em produção**. Dados sintéticos gerados para demonstração.
+## Resultados da execução (24/12/2026)
 
-**✅ EXECUTADO EM 24/12/2026 (modo local):** pipeline real rodou ponta a ponta — 4 relatórios sintéticos → Gemini (gemini-2.5-flash, via assinatura Google AI Pro) → 15 extrações clínicas estruturadas com citação de origem e score de confiança → PostgreSQL (mesma engine do Cloud SQL). KPIs: confiança média 0,90. Log: `log/execucao-local-2026-12-24.txt` · Preview dos dashboards: `looker/kpis-preview.html`. O backend `agy` (CLI Antigravity) usa o mesmo modelo Gemini; com `GEMINI_API_KEY` (ou projeto GCP + Vertex AI) o mesmo código roda sem alteração.
+| Métrica | Valor |
+|---|---|
+| Relatórios processados | **4** relatórios sintéticos |
+| Condições clínicas extraídas | **15** (com citação da fonte + confiança) |
+| Confiança média do modelo | **0,90** |
+| Modelo | `gemini-2.5-flash` |
+| Validação de schema | JSON estrito, saída estruturada |
 
-## Quick start (modo local, sem GCP)
+📄 Log real: [`log/execucao-local-2026-12-24.txt`](log/execucao-local-2026-12-24.txt) · 🖥️ Preview interativo: [`looker/kpis-preview.html`](looker/kpis-preview.html)
+
+## Estado no Google Cloud (25/12/2026)
+
+- **Projeto:** `gcp-saude-demo-fell`
+- **BigQuery** (dataset `saude_demo`, sandbox grátis): `pacientes` (4), `atendimentos` (4), `extracoes_clinicas` (15) — dados reais do pipeline, consultáveis:
+  ```sql
+  SELECT condicao, COUNT(*) n, ROUND(AVG(confianca),2) conf
+  FROM `gcp-saude-demo-fell.saude_demo.extracoes_clinicas`
+  GROUP BY condicao ORDER BY n DESC;
+  ```
+- **Cloud SQL:** pronto no Terraform (`infra/terraform/main.tf`); requer billing aberto. Localmente roda em PostgreSQL (mesma engine).
+- **Looker Studio:** conectar ao BigQuery `saude_demo` — passo a passo em [`looker/INSTRUCOES-LOOKER.md`](looker/INSTRUCOES-LOOKER.md).
+
+## Quick start (modo local)
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env  # preencha GEMINI_API_KEY (Google AI Studio) e DATABASE_URL
+cp .env.example .env   # DATABASE_URL + GEMINI_API_KEY (ou USE_AGY=1 via CLI Antigravity / Google AI Pro)
+
 psql "$DATABASE_URL" -f pipeline/schema.sql
 python pipeline/extrair.py dados/relatorios-sinteticos/
-python pipeline/relatorio_kpis.py   # imprime os KPIs que alimentam o Looker
+python pipeline/relatorio_kpis.py
 ```
 
-## Modo GCP nativo
-1. `infra/terraform/main.tf` cria: instância Cloud SQL (Postgres), dataset BigQuery e Service Account com roles mínimas (roles/cloudsql.client, roles/bigquery.dataViewer, roles/logging.writer).
-2. No pipeline, defina `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` para usar o endpoint **Vertex AI** (mesma chamada, endpoint `aiplatform.googleapis.com`).
-3. `looker/INSTRUCOES-LOOKER.md` conecta o Looker Studio ao Cloud SQL/BigQuery e monta os 3 dashboards.
+**Modo Vertex AI nativo:** defina `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` (endpoint `aiplatform.googleapis.com`, mesmo contrato). Com `USE_AGY=1` o pipeline usa o CLI Antigravity (assinatura Google AI Pro) com o mesmo modelo Gemini.
 
-## ☁️ Estado GCP (25/12/2026)
-- **Projeto:** `gcp-saude-demo-fell` (conta fell369srv@gmail.com)
-- **BigQuery (dataset `saude_demo`, sandbox grátis):** tabelas `pacientes` (4), `atendimentos` (4), `extracoes_clinicas` (15) carregadas do pipeline real — consultáveis via `bq query --use_legacy_sql=false "SELECT ... FROM \`gcp-saude-demo-fell.saude_demo.extracoes_clinicas\`"`
-- **Cloud SQL:** pendente — a conta de faturamento está fechada (`open: false`); a instância está pronta no Terraform e o pipeline roda sem mudança no Postgres local (mesma engine).
-- **Looker Studio:** conectar ao BigQuery → `saude_demo` → montar os 3 painéis (passo a passo em `looker/INSTRUCOES-LOOKER.md`).
+## Estrutura do repositório
+
+```
+pipeline/
+  schema.sql          # DDL idêntico em Postgres local e Cloud SQL
+  extrair.py          # relatórios → Gemini → JSON validado → banco
+  relatorio_kpis.py   # KPIs que alimentam os dashboards
+dados/                # relatórios clínicos sintéticos
+looker/               # instruções Looker Studio + preview HTML + screenshot
+workspace/            # integração Google Calendar (cria eventos)
+infra/terraform/      # Cloud SQL + BigQuery + Service Account (roles mínimas)
+docs/                 # imagem do dashboard
+log/                  # evidência de execução real
+```
+
+## Stack
+
+`Google Cloud Platform` · `BigQuery` · `Vertex AI / Gemini` · `Cloud SQL / PostgreSQL` · `Looker Studio` · `Google Calendar API` · `Python` · `psycopg2` · `Terraform`
+
+---
+
+## English TL;DR
+
+A real **data architecture lab for healthcare**: unstructured clinical reports → **Gemini (Vertex AI)** extraction with schema-validated JSON, source citations and confidence scores → **PostgreSQL / Cloud SQL** → **Looker Studio** KPI dashboards, plus **BigQuery** analytics and **Google Calendar** integration.
+**Executed on 24/12/2026:** 4 synthetic clinical reports → **15 structured extractions**, average confidence **0.90** (gemini-2.5-flash). BigQuery dataset `saude_demo` live in project `gcp-saude-demo-fell` (sandbox). All data synthetic.
+
+**Author:** Felipe César Bianchi — [LinkedIn](https://www.linkedin.com/in/felipebianchi-ia) · [GitHub](https://github.com/fell369srv-source)
