@@ -25,6 +25,7 @@ flowchart LR
     C --> D["Looker Studio<br/>KPIs: operacional ·<br/>clínico · técnico"]
     C --> E["Google Calendar<br/>agendamento de visitas"]
     C --> F["BigQuery<br/>análise em escala"]
+    C --> H["FHIR R4<br/>Bundle (Patient · Encounter · Condition)"]
     B -.-> G["Cloud Logging<br/>observabilidade"]
 ```
 
@@ -66,7 +67,22 @@ cp .env.example .env   # DATABASE_URL + GEMINI_API_KEY (ou USE_AGY=1 via CLI Ant
 psql "$DATABASE_URL" -f pipeline/schema.sql
 python pipeline/extrair.py dados/relatorios-sinteticos/
 python pipeline/relatorio_kpis.py
+python pipeline/export_fhir.py   # Bundle FHIR R4 → fhir/bundle-saude-demo.json
 ```
+
+## Interoperabilidade — FHIR R4
+
+`pipeline/export_fhir.py` exporta as extrações como um **Bundle FHIR** (`collection`) — mapeamento alinhado ao do Domus (RNDS/SUS são R4 4.0.1):
+
+| Tabela | Recurso FHIR | Detalhes |
+|---|---|---|
+| `pacientes` | `Patient` | `name.text`, tag `synthetic-data` |
+| `atendimentos` | `Encounter` | status `finished`, class `HH` (home health), `period.start` = data |
+| `extracoes_clinicas` | `Condition` | `severity` ← gravidade (mild/moderate/severe), `note` ← trecho-fonte, `extension` ← confiança, CID-10 em `code.coding` quando válido |
+
+- **24 recursos** no bundle atual (4 Patient · 4 Encounter · 16 Condition) → [`fhir/bundle-saude-demo.json`](fhir/bundle-saude-demo.json)
+- Validação estrutural com os modelos oficiais [fhir.resources](https://pypi.org/project/fhir.resources/) (R4B 4.3.0 — compatível com R4 nos recursos usados)
+- Recursos marcados com `meta.tag = synthetic-data`; hipóteses clínicas ficam `verificationStatus = unconfirmed` (revisão humana pendente)
 
 **Backends (o primeiro configurado vale):**
 - `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` → **Vertex AI** de verdade: `genai.Client(vertexai=True, project=..., location=...)` (endpoint `aiplatform.googleapis.com`)
@@ -82,6 +98,7 @@ pipeline/
   relatorio_kpis.py   # KPIs que alimentam os dashboards
 dados/                # relatórios clínicos sintéticos
 looker/               # instruções Looker Studio + preview HTML + screenshot
+fhir/                 # Bundle FHIR R4 exportado (24 recursos)
 workspace/            # integração Google Calendar (cria eventos)
 infra/terraform/      # Cloud SQL + BigQuery + Service Account (roles mínimas)
 docs/                 # imagem do dashboard
@@ -104,7 +121,7 @@ ruff check .     # All checks passed
 
 ## Stack
 
-`Google Cloud Platform` · `BigQuery` · `Vertex AI / Gemini` · `Cloud SQL / PostgreSQL` · `Looker Studio` · `Google Calendar API` · `Python` · `psycopg2` · `pydantic` · `Terraform`
+`Google Cloud Platform` · `BigQuery` · `Vertex AI / Gemini` · `Cloud SQL / PostgreSQL` · `Looker Studio` · `Google Calendar API` · `HL7 FHIR R4` · `Python` · `psycopg2` · `pydantic` · `Terraform`
 
 Licença: [MIT](LICENSE)
 
@@ -113,6 +130,6 @@ Licença: [MIT](LICENSE)
 ## English TL;DR
 
 A real **data architecture lab for healthcare**: unstructured clinical reports → **Gemini (Vertex AI)** extraction with schema-validated JSON, source citations and confidence scores → **PostgreSQL / Cloud SQL** → **Looker Studio** KPI dashboards, plus **BigQuery** analytics and **Google Calendar** integration.
-**Executed on 24/12/2026:** 4 synthetic clinical reports → **15 structured extractions**, average confidence **0.90** (gemini-2.5-flash). BigQuery dataset `saude_demo` live in project `gcp-saude-demo-fell` (sandbox). All data synthetic.
+**Executed on 24/12/2026:** 4 synthetic clinical reports → **16 structured extractions**, average confidence **0.91** (gemini-2.5-flash), exported as a validated **FHIR R4 Bundle** (24 resources). BigQuery dataset `saude_demo` live in project `gcp-saude-demo-fell` (sandbox). All data synthetic.
 
 **Author:** Felipe César Bianchi — [LinkedIn](https://www.linkedin.com/in/felipebianchi-ia) · [GitHub](https://github.com/fell369srv-source)

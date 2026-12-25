@@ -1,0 +1,1292 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2026-12-25T04:22:32.550691+00:00",
+  "total": 24,
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:f72d0f39-5364-5bcc-a6c6-f683b34c8092",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "2",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Beatriz (sintética)",
+            "use": "usual"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8e6d66d0-4716-5427-b708-46e52c1032bc",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "3",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Carlos (sintético)",
+            "use": "usual"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fd302169-22a6-52df-9302-e4b18519ab8d",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "4",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Joana (sintética)",
+            "use": "usual"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ca47de8a-b221-506a-9871-382b99adbea3",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "5",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Mario (sintético)",
+            "use": "usual"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:038ac6a3-70a5-54d6-990f-bba479237c2a",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "2",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "HH",
+          "display": "home health"
+        },
+        "type": [
+          {
+            "text": "visita_domiciliar"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/2"
+        },
+        "period": {
+          "start": "2026-12-02"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d81404e9-d142-580f-8439-93f26e91bd76",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "3",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "HH",
+          "display": "home health"
+        },
+        "type": [
+          {
+            "text": "visita_domiciliar"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/3"
+        },
+        "period": {
+          "start": "2026-12-02"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8342586f-765a-5e2b-97fa-faf8d73702e7",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "4",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "HH",
+          "display": "home health"
+        },
+        "type": [
+          {
+            "text": "visita_domiciliar"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "period": {
+          "start": "2026-12-01"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:54d1fe5b-0b49-5049-8881-a75f9d5eebb8",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "5",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "HH",
+          "display": "home health"
+        },
+        "type": [
+          {
+            "text": "telemonitoramento"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/5"
+        },
+        "period": {
+          "start": "2026-12-01"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7044570c-c0f6-5700-9dd9-997eefe9203e",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "31",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Infecção de ferida operatória em abdome",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "T81.4",
+              "display": "Infecção de ferida operatória em abdome"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/2"
+        },
+        "encounter": {
+          "reference": "Encounter/2"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Ferida operatória em abdome com sinais flogísticos locais e secreção purulenta."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4817560b-aad6-56f8-8daf-966129b766bc",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "32",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Febre",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R50.9",
+              "display": "Febre"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/2"
+        },
+        "encounter": {
+          "reference": "Encounter/2"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "mild",
+              "display": "leve"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Temperatura 37,8C."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5b024c4c-ddbc-5e0d-b00e-4953bfcc5f84",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "33",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Dor moderada",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R52.9",
+              "display": "Dor moderada"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/2"
+        },
+        "encounter": {
+          "reference": "Encounter/2"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Dor 6/10."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1513aebc-a5b6-58f9-b720-b30e6fa4405a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "34",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Mobilidade reduzida (paciente acamado)",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "Z74.0",
+              "display": "Mobilidade reduzida (paciente acamado)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/3"
+        },
+        "encounter": {
+          "reference": "Encounter/3"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Paciente acamado."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:51286c5e-3b9f-55b6-b4a7-66ed6dc435be",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "35",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Úlcera por pressão (escara) sacral grau 2",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "L89.1",
+              "display": "Úlcera por pressão (escara) sacral grau 2"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/3"
+        },
+        "encounter": {
+          "reference": "Encounter/3"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Escara sacral grau 2."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e4856b38-c607-5cfa-8717-24d988c56380",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "36",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Disfagia a sólidos",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R13",
+              "display": "Disfagia a sólidos"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/3"
+        },
+        "encounter": {
+          "reference": "Encounter/3"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "mild",
+              "display": "leve"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Disfagia leve a sólidos."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:754707e3-3d2e-5eff-bff3-26beca74ade7",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "37",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Oligúria (diurese diminuída)",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R34",
+              "display": "Oligúria (diurese diminuída)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/3"
+        },
+        "encounter": {
+          "reference": "Encounter/3"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Diurese diminuída nas últimas 24h."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a6112601-5285-5061-ad26-18ec2d4b678a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "38",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Aumento da frequência de quedas",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R29.6",
+              "display": "Aumento da frequência de quedas"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "encounter": {
+          "reference": "Encounter/4"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Paciente refere aumento da frequência de quedas nos últimos 2 meses."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:60c3af92-bdb0-50cb-a63c-abc584c935d5",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "39",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Edema em membros inferiores",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R60.0",
+              "display": "Edema em membros inferiores"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "encounter": {
+          "reference": "Encounter/4"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Edema em membros inferiores."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cea2a59b-0a2c-508a-bb5b-41610bfea225",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "40",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Hipertensão arterial",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I10",
+              "display": "Hipertensão arterial"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "encounter": {
+          "reference": "Encounter/4"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Uso irregular da medicação para hipertensão."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:213a4ce2-0541-58a8-8904-3fed8e1a7f2e",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "41",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Não adesão ao tratamento medicamentoso",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "Z91.1",
+              "display": "Não adesão ao tratamento medicamentoso"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "encounter": {
+          "reference": "Encounter/4"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Uso irregular da medicação para hipertensão."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3db0d5b6-f5e5-5e07-b68b-d7567fbc743b",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "42",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Hipoxemia",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R09.0",
+              "display": "Hipoxemia"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "encounter": {
+          "reference": "Encounter/4"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Saturação 92% em ar ambiente."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f090f6c2-60d5-55eb-a537-e5b64323a472",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "43",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Dor articular em joelhos",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "M25.5",
+              "display": "Dor articular em joelhos"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/4"
+        },
+        "encounter": {
+          "reference": "Encounter/4"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Relata dor articular em joelhos ao deambular."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:76369732-f8df-5678-ba27-d4aad6f7fce5",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "44",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Hipertensão arterial",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I10",
+              "display": "Hipertensão arterial"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/5"
+        },
+        "encounter": {
+          "reference": "Encounter/5"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: PA 155x92 mmHg"
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4aeaa37b-4ef4-5940-b3ef-a3a8f775e953",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "45",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Tontura ao levantar-se (suspeita de hipotensão ortostática)",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "R42",
+              "display": "Tontura ao levantar-se (suspeita de hipotensão ortostática)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/5"
+        },
+        "encounter": {
+          "reference": "Encounter/5"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "mild",
+              "display": "leve"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Refere tontura ao levantar-se pela manhã."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4dc65290-32fe-5b59-b941-59d2c44db2d6",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "46",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://gcp-saude-demo.example/fhir/tags",
+              "code": "synthetic-data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Não adesão ao tratamento medicamentoso por esquecimento de doses",
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "Z91.1",
+              "display": "Não adesão ao tratamento medicamentoso por esquecimento de doses"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/5"
+        },
+        "encounter": {
+          "reference": "Encounter/5"
+        },
+        "severity": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-severity",
+              "code": "moderate",
+              "display": "moderada"
+            }
+          ]
+        },
+        "note": [
+          {
+            "text": "Trecho-fonte: Cuidador informa esquecimentos de dose 3x na semana."
+          }
+        ],
+        "extension": [
+          {
+            "url": "https://gcp-saude-demo.example/fhir/StructureDefinition/confianca-extracao",
+            "valueDecimal": 0.85
+          }
+        ]
+      }
+    }
+  ]
+}
